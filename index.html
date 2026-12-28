@@ -4,20 +4,23 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="MealKaki is a calorie diary built around Singapore hawker food, with simple tools for goals, meal tracking, nutrition and food budgets.">
-  <meta name="theme-color" content="#123d31">
+  <meta name="theme-color" content="#10221c">
   <title>MealKaki — Your everyday food companion</title>
   <style>
     :root {
-      --ink: #17352c;
-      --muted: #52675f;
-      --green: #0f6b50;
-      --green-dark: #123d31;
-      --lime: #c9e86b;
-      --coral: #f26b4f;
-      --cream: #fffaf0;
+      --ink: #10221c;
+      --muted: #5c6f66;
+      --green: #1f7a55;
+      --green-dark: #10221c;
+      --mint: #8fd0b0;
+      --coral: #d93a2b;
+      --cream: #f4efe0;
       --paper: #ffffff;
-      --line: #dfe8df;
-      --shadow: 0 24px 70px rgba(18, 61, 49, 0.12);
+      --surface: #eef2ef;
+      --pandan-pale: #d5ede1;
+      --kaya: #f2c14e;
+      --line: #c9d4ce;
+      --shadow: 0 24px 70px rgba(16, 34, 28, 0.12);
       --radius: 28px;
     }
 
@@ -56,8 +59,8 @@
       position: sticky;
       z-index: 10;
       top: 0;
-      border-bottom: 1px solid rgba(23, 53, 44, 0.08);
-      background: rgba(255, 250, 240, 0.9);
+      border-bottom: 1px solid rgba(16, 34, 28, 0.08);
+      background: rgba(244, 239, 224, 0.9);
       backdrop-filter: blur(18px);
     }
 
@@ -87,8 +90,8 @@
       place-items: center;
       border-radius: 13px;
       background: var(--green-dark);
-      color: var(--lime);
-      box-shadow: 0 8px 20px rgba(18, 61, 49, 0.18);
+      color: var(--mint);
+      box-shadow: 0 8px 20px rgba(16, 34, 28, 0.18);
     }
 
     .brand-mark svg { width: 24px; height: 24px; }
@@ -177,10 +180,10 @@
       width: min(260px, calc(100vw - 28px));
       display: grid;
       padding: 10px;
-      border: 1px solid rgba(23, 53, 44, 0.1);
+      border: 1px solid rgba(16, 34, 28, 0.1);
       border-radius: 18px;
       background: var(--paper);
-      box-shadow: 0 18px 50px rgba(18, 61, 49, 0.16);
+      box-shadow: 0 18px 50px rgba(16, 34, 28, 0.16);
     }
 
     .mobile-menu-links a {
@@ -201,7 +204,7 @@
     }
 
     .mobile-menu-links a:hover,
-    .mobile-menu-links a:focus-visible { background: #eef4ea; }
+    .mobile-menu-links a:focus-visible { background: var(--surface); }
 
     .hero {
       position: relative;
@@ -216,7 +219,7 @@
       height: 520px;
       top: -300px;
       right: -120px;
-      border: 90px solid rgba(201, 232, 107, 0.32);
+      border: 90px solid rgba(143, 208, 176, 0.32);
       border-radius: 50%;
       pointer-events: none;
     }
@@ -239,7 +242,7 @@
       gap: 9px;
       margin: 0 0 24px;
       padding: 7px 12px;
-      border: 1px solid rgba(15, 107, 80, 0.2);
+      border: 1px solid rgba(31, 122, 85, 0.2);
       border-radius: 999px;
       background: rgba(255, 255, 255, 0.65);
       color: var(--green);
@@ -255,7 +258,7 @@
       height: 8px;
       border-radius: 50%;
       background: var(--coral);
-      box-shadow: 0 0 0 4px rgba(242, 107, 79, 0.14);
+      box-shadow: 0 0 0 4px rgba(217, 58, 43, 0.14);
     }
 
     h1, h2, h3, p { margin-top: 0; }
@@ -311,141 +314,170 @@
     .button-primary {
       background: var(--green-dark);
       color: white;
-      box-shadow: 0 10px 30px rgba(18, 61, 49, 0.18);
+      box-shadow: 0 10px 30px rgba(16, 34, 28, 0.18);
     }
 
     .button-secondary { background: transparent; }
 
     .hero-art {
       position: relative;
-      min-height: 560px;
       display: grid;
-      place-items: center;
-    }
-
-    .hero-art::before {
-      content: "";
-      position: absolute;
-      inset: 11% 3% 5% 7%;
-      border-radius: 49% 51% 46% 54% / 57% 45% 55% 43%;
-      background: var(--lime);
-      transform: rotate(-6deg);
+      justify-items: center;
+      gap: 12px;
+      margin: 0;
+      padding: 16px 0 0;
+      background: radial-gradient(ellipse at center, var(--pandan-pale) 0 55%, transparent 56%);
     }
 
     .phone {
-      position: relative;
-      z-index: 2;
-      width: min(330px, 76vw);
-      padding: 13px;
-      border: 9px solid var(--green-dark);
-      border-radius: 48px;
-      background: var(--paper);
+      display: flex;
+      width: min(286px, 100%);
+      aspect-ratio: 9 / 19.5;
+      padding: 7px;
+      border: 2px solid var(--line);
+      border-radius: 38px;
+      background: var(--ink);
       box-shadow: var(--shadow);
-      transform: rotate(3deg);
-    }
-
-    .phone-top {
-      width: 40%;
-      height: 22px;
-      margin: -3px auto 8px;
-      border-radius: 0 0 14px 14px;
-      background: var(--green-dark);
     }
 
     .phone-screen {
-      min-height: 480px;
-      padding: 25px 20px 19px;
-      border-radius: 31px;
-      background: #f7faf4;
+      position: relative;
+      display: flex;
+      flex: 1;
+      flex-direction: column;
+      overflow: hidden;
+      border-radius: 28px;
+      background: var(--surface);
     }
 
-    .screen-kicker {
-      margin-bottom: 3px;
-      color: var(--muted);
-      font-size: 0.7rem;
-      font-weight: 800;
-      letter-spacing: 0.09em;
-      text-transform: uppercase;
-    }
-
-    .screen-title {
-      margin-bottom: 22px;
-      font-size: 1.45rem;
-      line-height: 1.15;
-      letter-spacing: -0.04em;
-    }
-
-    .calorie-ring {
-      width: 174px;
-      height: 174px;
-      display: grid;
-      place-items: center;
-      margin: 0 auto 24px;
-      border-radius: 50%;
-      background: conic-gradient(var(--coral) 0 63%, #dfe8df 63% 100%);
-    }
-
-    .calorie-ring::before {
-      content: "";
-      width: 134px;
-      height: 134px;
-      border-radius: 50%;
-      background: #f7faf4;
-    }
-
-    .ring-copy { position: absolute; text-align: center; }
-
-    .ring-copy strong {
+    .phone-banner {
       display: block;
-      color: var(--green-dark);
-      font-size: 2rem;
-      line-height: 1;
-      letter-spacing: -0.06em;
+      width: 100%;
+      height: auto;
     }
 
-    .ring-copy span { color: var(--muted); font-size: 0.75rem; }
+    .phone-screen::before {
+      content: "";
+      position: absolute;
+      top: 9px;
+      left: 50%;
+      width: 9px;
+      height: 9px;
+      transform: translateX(-50%);
+      border: 1px solid var(--ink2);
+      border-radius: 50%;
+      background: var(--ink);
+    }
 
-    .meal-row {
+    .phone-screen::after {
+      content: "";
+      width: 36%;
+      height: 4px;
+      flex: none;
+      margin: auto auto 9px;
+      border-radius: 999px;
+      background: var(--ink);
+    }
+
+    .phone-content { padding: 20px 13px 14px; }
+
+    .phone-add-meal {
+      margin: 14px 0 0;
+      padding: 8px;
+      border-radius: 999px;
+      background: var(--green-dark);
+      color: var(--paper);
+      text-align: center;
+      font-size: 0.85rem;
+      font-weight: 800;
+    }
+
+    .phone-title {
+      margin-bottom: 12px;
+      font-size: 1.25rem;
+      font-weight: 800;
+    }
+
+    .phone-goal {
       display: grid;
-      grid-template-columns: 39px 1fr auto;
+      justify-items: center;
+      place-content: center;
+      width: 136px;
+      aspect-ratio: 1;
+      margin: 0 auto 16px;
+      border: 9px solid var(--mint);
+      border-right-color: var(--line);
+      border-radius: 50%;
+      background: var(--paper);
+    }
+
+    .phone-goal strong { font-size: 2rem; line-height: 1.1; }
+    .phone-goal span, .phone-meals small { color: var(--muted); }
+
+    .phone-meals {
+      display: grid;
+      gap: 8px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .phone-meals li {
+      display: flex;
       align-items: center;
-      gap: 10px;
-      margin-top: 10px;
-      padding: 11px;
+      gap: 9px;
+      padding: 7px 8px;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      background: var(--paper);
+      font-size: 0.85rem;
+      line-height: 1.3;
+    }
+
+    .phone-meals img { flex: none; }
+    .phone-meals small { display: block; }
+    .hero-art figcaption { color: var(--muted); font-size: 0.82rem; }
+
+    .hero-callouts {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+    }
+
+    .hero-callout {
+      position: absolute;
+      margin: 0;
+      padding: 10px 13px;
       border: 1px solid var(--line);
       border-radius: 15px;
-      background: white;
-      font-size: 0.78rem;
+      background: var(--paper);
+      box-shadow: var(--shadow);
+      font-size: 0.75rem;
+      line-height: 1.35;
     }
 
-    .meal-icon {
-      width: 39px;
-      height: 39px;
-      display: grid;
-      place-items: center;
-      border-radius: 12px;
-      background: #fff0db;
-      font-size: 1.1rem;
+    .hero-callout strong {
+      display: block;
+      color: var(--green);
+      font-size: 0.95rem;
     }
 
-    .meal-row strong { display: block; color: var(--green-dark); }
-    .meal-row small { color: var(--muted); }
+    .hero-callout:first-child { top: 21%; left: 0; transform: rotate(-5deg); }
+    .hero-callout:last-child { right: 0; bottom: 22%; transform: rotate(5deg); }
 
-    .float-card {
-      position: absolute;
-      z-index: 3;
-      padding: 14px 16px;
-      border: 1px solid rgba(23, 53, 44, 0.08);
-      border-radius: 18px;
-      background: rgba(255, 255, 255, 0.96);
-      box-shadow: 0 18px 50px rgba(18, 61, 49, 0.14);
-      font-size: 0.8rem;
-      font-weight: 750;
+    @media (max-width: 1080px) {
+      .hero-callouts {
+        position: static;
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 8px;
+      }
+
+      .hero-callout,
+      .hero-callout:first-child,
+      .hero-callout:last-child { position: static; transform: none; }
     }
-
-    .float-card strong { display: block; color: var(--green); font-size: 1.08rem; }
-    .float-one { top: 17%; left: 0; transform: rotate(-5deg); }
-    .float-two { right: -1%; bottom: 19%; transform: rotate(5deg); }
 
     .intro-strip { padding: 26px 0; background: var(--green-dark); color: white; }
 
@@ -457,7 +489,7 @@
     }
 
     .strip-label {
-      color: var(--lime);
+      color: var(--mint);
       font-size: 0.75rem;
       font-weight: 900;
       letter-spacing: 0.13em;
@@ -505,8 +537,8 @@
       overflow: hidden;
     }
 
-    .audience-card:first-child { background: var(--lime); }
-    .audience-card:last-child { background: #fde2db; }
+    .audience-card:first-child { background: var(--mint); }
+    .audience-card:last-child { background: var(--pandan-pale); }
 
     .audience-number {
       width: 48px;
@@ -527,12 +559,12 @@
     }
 
     .audience-card p { max-width: 500px; margin-bottom: 0; }
-    #features { background: #eef4ea; }
+    #features { background: var(--surface); }
 
     .features-grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
-      border-top: 1px solid #cdd9ce;
+      border-top: 1px solid var(--line);
     }
 
     .feature {
@@ -540,13 +572,13 @@
       grid-template-columns: 54px 1fr;
       gap: 20px;
       padding: 30px 28px 30px 0;
-      border-bottom: 1px solid #cdd9ce;
+      border-bottom: 1px solid var(--line);
     }
 
     .feature:nth-child(even) {
       padding-right: 0;
       padding-left: 28px;
-      border-left: 1px solid #cdd9ce;
+      border-left: 1px solid var(--line);
     }
 
     .feature-number {
@@ -580,40 +612,17 @@
     }
 
     .privacy-visual {
-      position: relative;
-      min-height: 430px;
       display: grid;
       place-items: center;
       border-radius: var(--radius);
-      background: var(--green-dark);
-      overflow: hidden;
+      background: var(--pandan-pale);
     }
 
-    .privacy-visual::before,
-    .privacy-visual::after {
-      content: "";
-      position: absolute;
-      border: 1px solid rgba(255,255,255,0.16);
-      border-radius: 50%;
+    .privacy-visual img {
+      display: block;
+      width: min(100%, 400px);
+      height: auto;
     }
-
-    .privacy-visual::before { width: 330px; height: 330px; }
-    .privacy-visual::after { width: 230px; height: 230px; }
-
-    .shield {
-      position: relative;
-      z-index: 1;
-      width: 150px;
-      height: 174px;
-      display: grid;
-      place-items: center;
-      border-radius: 72px 72px 90px 90px;
-      background: var(--lime);
-      clip-path: polygon(50% 0, 95% 18%, 88% 70%, 50% 100%, 12% 70%, 5% 18%);
-      color: var(--green-dark);
-    }
-
-    .shield svg { width: 58px; height: 58px; }
 
     .privacy-list {
       display: grid;
@@ -637,7 +646,7 @@
       place-items: center;
       margin-top: 1px;
       border-radius: 50%;
-      background: #e4f1bb;
+      background: var(--pandan-pale);
       color: var(--green-dark);
       font-weight: 900;
     }
@@ -678,7 +687,7 @@
 
     .team-card h2 { max-width: 760px; margin-bottom: 18px; color: inherit; }
     .team-card p { max-width: 650px; margin-bottom: 0; font-size: 1.08rem; }
-    .team-card .section-tag { color: #2b1712; }
+    .team-card .section-tag { color: var(--ink); }
 
     .team-count {
       position: relative;
@@ -699,7 +708,7 @@
     footer {
       margin-top: 100px;
       padding: 40px 0 48px;
-      border-top: 1px solid rgba(23, 53, 44, 0.14);
+      border-top: 1px solid rgba(16, 34, 28, 0.14);
     }
 
     .footer-grid {
@@ -717,7 +726,6 @@
       .hero { padding-top: 72px; }
       .hero-grid, .privacy-wrap { grid-template-columns: 1fr; }
       .hero-copy { max-width: 680px; }
-      .hero-art { min-height: 520px; }
       .audience-grid { grid-template-columns: 1fr; }
       .team-card { grid-template-columns: 1fr; align-items: start; }
       .team-count { text-align: left; }
@@ -733,15 +741,11 @@
       .shell { width: min(100% - 28px, 1180px); }
       .hero { padding: 58px 0 64px; }
       h1 { font-size: clamp(3.1rem, 17vw, 5rem); }
-      .hero-art { min-height: 490px; }
-      .float-one { left: -2%; top: 13%; }
-      .float-two { right: -2%; bottom: 12%; }
       .intro-strip .shell { grid-template-columns: 1fr; gap: 6px; }
       section { padding: 78px 0; }
       .audience-card { min-height: 315px; padding: 28px; }
       .features-grid { grid-template-columns: 1fr; }
       .feature, .feature:nth-child(even) { padding: 25px 0; border-left: 0; }
-      .privacy-visual { min-height: 340px; }
       .team-card { padding: 32px 26px; }
       footer { margin-top: 70px; }
       .footer-grid { align-items: flex-start; flex-direction: column; }
@@ -800,23 +804,33 @@
           </div>
         </div>
 
-        <div class="hero-art">
-          <div class="float-card float-one"><strong>Hawker-first</strong>Familiar local food</div>
-          <div class="phone" aria-hidden="true">
-            <div class="phone-top"></div>
+        <figure class="hero-art">
+          <div class="phone">
             <div class="phone-screen">
-              <p class="screen-kicker">Your day</p>
-              <h2 class="screen-title">Good afternoon</h2>
-              <div class="calorie-ring">
-                <div class="ring-copy"><strong>740</strong><span>kcal left</span></div>
+              <img class="phone-banner" src="images/today-banner.png" width="880" height="320" alt="">
+              <div class="phone-content">
+                <p class="phone-title">Today</p>
+                <p class="phone-goal"><strong>740</strong><span>kcal left</span></p>
+                <ul class="phone-meals" aria-label="Example meals">
+                  <li>
+                    <img src="images/kaya-toast-kopi.png" width="52" height="39" alt="">
+                    <span><strong>Kaya toast and kopi</strong><small>Breakfast</small></span>
+                  </li>
+                  <li>
+                    <img src="images/steamed-chicken-rice.png" width="52" height="39" alt="">
+                    <span><strong>Steamed chicken rice</strong><small>Lunch</small></span>
+                  </li>
+                </ul>
+                <p class="phone-add-meal">+ Add meal</p>
               </div>
-              <div class="meal-row"><span class="meal-icon">☀️</span><span><strong>Breakfast</strong><small>1 item logged</small></span><strong>320</strong></div>
-              <div class="meal-row"><span class="meal-icon">🍜</span><span><strong>Lunch</strong><small>2 items logged</small></span><strong>610</strong></div>
-              <div class="meal-row"><span class="meal-icon">＋</span><span><strong>Add a meal</strong><small>Breakfast to snack</small></span><strong>→</strong></div>
             </div>
           </div>
-          <div class="float-card float-two"><strong>One simple view</strong>Goals, meals &amp; progress</div>
-        </div>
+          <div class="hero-callouts">
+            <p class="hero-callout"><strong>Hawker-first</strong>Familiar local food</p>
+            <p class="hero-callout"><strong>One simple view</strong>Goals, meals &amp; progress</p>
+          </div>
+          <figcaption>Illustration of the MealKaki diary</figcaption>
+        </figure>
       </div>
     </section>
 
@@ -872,12 +886,8 @@
 
     <section id="privacy">
       <div class="shell privacy-wrap">
-        <div class="privacy-visual" aria-hidden="true">
-          <div class="shield">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3M12 15v2"/>
-            </svg>
-          </div>
+        <div class="privacy-visual">
+          <img src="images/privacy.png" width="400" height="300" alt="" loading="lazy">
         </div>
         <div>
           <p class="section-tag">Privacy, made plain</p>
